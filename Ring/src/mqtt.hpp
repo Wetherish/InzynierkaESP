@@ -10,7 +10,7 @@
 
 class myMqtt
 {
-    const char *mqtt_broker = "192.168.0.45";
+    const char *mqtt_broker = "192.168.0.46";
     const char *topic = "Led";
     const char *topic1 = "color";
     const char *topic2 = "Mobile";

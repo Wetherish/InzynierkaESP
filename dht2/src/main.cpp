@@ -1,13 +1,4 @@
-#include <DHT.h>
-#include <cstring> // Required for 16 MHz Adafruit Trinket
-#include <bits/basic_string.h>
-
-#define DHT_SENSOR_PIN D7 // The ESP8266 pin D7 connected to DHT11 sensor
-#define MotionSensorPin D
-#define DHT_SENSOR_TYPE DHT11
-
-
-DHT dht_sensor(DHT_SENSOR_PIN, DHT_SENSOR_TYPE);
+#include <cstring>
 
 
 #include <ESP8266WiFi.h>
@@ -17,7 +8,7 @@ DHT dht_sensor(DHT_SENSOR_PIN, DHT_SENSOR_TYPE);
 
 const char *ssid = "Koziolki";
 const char *password = "xxun7mZajccm";
-const char *mqtt_server = "192.168.0.45";
+const char *mqtt_server = "192.168.0.46";
 const char *mqtt_username = "buttons";
 const char *mqtt_password = "lokomotywa";
 
@@ -36,7 +27,7 @@ int8 key_layout[4][4] = {
   {13,14,15,16}
 };
 
-byte pin_rows[4] = {D0, D1, D2, D3};      // The ESP8266 pins connect to the row pins
+byte pin_rows[4] = {D0, D1, D2, D3}; 
 byte pin_column[4] = {D4, D5, D6, D7};
 
 void setup_wifi()
@@ -81,7 +72,6 @@ void reconnect()
 
 void setup()
 {
-  dht_sensor.begin();
   Serial.begin(9600);
   setup_wifi();
   client.setServer(mqtt_server, 1883);
@@ -100,20 +90,6 @@ void loop()
     reconnect();
   }
   client.loop();
-  float humi = dht_sensor.readHumidity();
-  float temperature_C = dht_sensor.readTemperature();
-  unsigned long now = millis();
-  if (now - lastMsg > 2000)
-  {
-    lastMsg = now;
-    if (!(isnan(temperature_C) || isnan(humi)))
-    {    
-      snprintf(msg, MSG_BUFFER_SIZE, "%f", humi);
-      client.publish("Humidity", msg);
-      snprintf(msg, MSG_BUFFER_SIZE, "%f", temperature_C);
-      client.publish("Temperature", msg);
-    }
-  }
   auto key = keypad.getKey();
   if (key){
     if (key!=1)
